@@ -436,3 +436,99 @@ textarea.form-control { min-height: 120px; resize: vertical; }
     .sidebar-nav .nav-badge { position: absolute; margin: 0; }
     .stats-grid { grid-template-columns: 1fr; }
 }
+
+/* ================= Worker 2 — التذاكر ولوحة الوكيل (بداية) ================= */
+.ticket-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+.ticket-row:last-child { border-bottom: none; }
+.ticket-row a { color: var(--navy); text-decoration: none; }
+.ticket-row a:hover { text-decoration: underline; }
+.ticket-meta { color: var(--muted); font-size: 13px; margin-top: 4px; }
+
+.filter-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.filter-bar .form-control { flex: 1; min-width: 160px; }
+.filter-bar select.form-control { flex: 0 1 170px; }
+
+.ticket-detail-grid { display: grid; grid-template-columns: 1fr 340px; gap: 20px; align-items: start; }
+@media (max-width: 860px) { .ticket-detail-grid { grid-template-columns: 1fr; } }
+
+.reply-item { border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin-bottom: 12px; background: var(--surface); }
+.reply-item.reply-internal { background: #fffbeb; border-color: #fcd34d; }
+.reply-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
+.reply-role { color: var(--muted); font-size: 13px; }
+.reply-time { color: var(--muted); font-size: 13px; margin-inline-start: auto; }
+.reply-body { white-space: pre-line; line-height: 1.8; }
+.reply-attachments { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 10px; }
+.reply-attachments a { color: var(--teal-dark); font-size: 13.5px; text-decoration: none; }
+.reply-attachments a:hover { text-decoration: underline; }
+/* ================= Worker 2 — التذاكر ولوحة الوكيل (نهاية) ================= */
+
+/* ---------- Worker 4: التقارير والتنبيهات (SLA) ---------- */
+.report-bars { display: flex; align-items: flex-end; gap: 10px; padding: 20px; min-height: 170px; }
+.report-bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 6px; min-width: 0; }
+.report-bar-value { font-size: 13px; font-weight: 800; color: var(--navy); }
+.report-bar { width: 100%; max-width: 34px; background: linear-gradient(180deg, var(--teal), #0ea5a4); border-radius: 6px 6px 0 0; }
+.report-bar-label { font-size: 11.5px; color: var(--muted); white-space: nowrap; }
+.notification-unread { background: #f0fdfa; }
+.notification-unread td { font-weight: 500; }
+@media (max-width: 860px) {
+    .report-grid-2 { grid-template-columns: 1fr !important; }
+    .report-bars { gap: 4px; padding: 14px 8px; }
+    .report-bar-label { font-size: 10px; }
+}
+
+/* ============================================================
+   Worker 3 — قاعدة المعرفة + بوابة العميل (KB & Portal)
+   ============================================================ */
+.kb-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+.kb-card { display: block; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow-sm); transition: border-color .15s, transform .15s; }
+.kb-card:hover { text-decoration: none; border-color: var(--teal); transform: translateY(-2px); }
+.kb-card h3 { font-size: 18px; margin-bottom: 6px; }
+.kb-card p { color: var(--muted); font-size: 14px; margin-bottom: 12px; }
+
+.kb-list { display: flex; flex-direction: column; gap: 12px; }
+.kb-list-item { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 20px; box-shadow: var(--shadow-sm); }
+.kb-list-item:hover { text-decoration: none; border-color: var(--teal); }
+.kb-list-item strong { color: var(--navy); font-size: 16px; }
+.kb-list-item p { color: var(--muted); font-size: 13.5px; margin: 4px 0 0; }
+.kb-views { color: var(--muted); font-size: 13px; white-space: nowrap; }
+
+.kb-search--page { max-width: 640px; margin: 0 0 24px; }
+.kb-search--page input { border: 1px solid var(--border); }
+
+.kb-breadcrumb { margin: 20px 0 14px; color: var(--muted); font-size: 14px; }
+.kb-breadcrumb span { margin: 0 6px; }
+.kb-article { padding: 28px 32px; }
+.kb-article h1 { font-size: 26px; margin-bottom: 8px; }
+.kb-meta { color: var(--muted); font-size: 13.5px; margin-bottom: 20px; }
+.kb-body p { line-height: 1.9; }
+.kb-body h3 { margin-top: 22px; }
+.kb-body ul, .kb-body ol { line-height: 1.9; padding-right: 20px; }
+.kb-vote { margin-top: 20px; }
+.kb-vote-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+.kb-vote-stats { color: var(--muted); font-size: 13.5px; margin-top: 12px; }
+
+.kb-suggest { margin-bottom: 20px; border-color: var(--teal); }
+
+.thread { display: flex; flex-direction: column; gap: 14px; }
+.thread-item { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 20px; }
+.thread-item--mine { border-right: 4px solid var(--teal); }
+.thread-item--staff { border-right: 4px solid var(--navy); }
+.thread-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+.thread-time { color: var(--muted); font-size: 13px; }
+.thread-body { white-space: pre-line; line-height: 1.9; }
+
+.ticket-timeline { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border); }
+.timeline-step { padding: 6px 14px; border-radius: 999px; background: #f1f5f9; color: var(--muted); font-size: 13px; font-weight: 600; }
+.timeline-step.active { background: var(--teal); color: #fff; }
+.timeline-sep { color: var(--muted); }
+
+.csat-stars { display: flex; gap: 8px; flex-wrap: wrap; }
+.csat-star input { display: none; }
+.csat-star span { display: inline-block; padding: 8px 14px; border: 1px solid var(--border); border-radius: 999px; cursor: pointer; font-weight: 700; color: var(--muted); }
+.csat-star input:checked + span { background: var(--teal); border-color: var(--teal); color: #fff; }
+
+@media (max-width: 860px) {
+    .kb-grid { grid-template-columns: 1fr; }
+    .kb-article { padding: 20px; }
+    .kb-list-item { flex-direction: column; gap: 6px; }
+}
