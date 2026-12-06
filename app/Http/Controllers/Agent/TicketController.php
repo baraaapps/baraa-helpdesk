@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Agent;
 
 use App\Http\Controllers\Controller;
 use App\Models\Macro;
+use App\Models\Notification;
 use App\Models\Ticket;
 use App\Models\TicketAttachment;
 use App\Models\TicketCategory;
@@ -155,6 +156,17 @@ class TicketController extends Controller
 
         $reply = $this->tickets->addReply($ticket, auth()->user(), $body);
 
+        // Worker 5 fix: notify the customer that an agent replied (in-app only).
+        if ((int) $ticket->customer_id !== (int) auth()->id()) {
+            Notification::notify(
+                (int) $ticket->customer_id,
+                'agent_reply',
+                'رد جديد على تذكرتك '.$ticket->number,
+                'أضاف فريق الدعم رداً على تذكرتك: '.$ticket->subject,
+                '/portal/tickets/'.$ticket->id
+            );
+        }
+
         if ($request->hasFile('attachment')) {
             $file = $request->file('attachment');
             $path = $file->store('attachments', 'public');
@@ -200,6 +212,17 @@ class TicketController extends Controller
             $this->assignment->assign($ticket, User::findOrFail($validated['agent_id']));
         } catch (\InvalidArgumentException $e) {
             return back()->with('error', $e->getMessage());
+        }
+
+        // Worker 5 fix: notify the assigned agent (in-app only).
+        if ((int) $validated['agent_id'] !== (int) auth()->id()) {
+            Notification::notify(
+                (int) $validated['agent_id'],
+                'ticket_assigned',
+                'تم إسناد تذكرة إليك: '.$ticket->number,
+                'تم إسناد التذكرة «'.$ticket->subject.'» إليك.',
+                '/agent/tickets/'.$ticket->id
+            );
         }
 
         return back()->with('success', 'تم إسناد التذكرة.');

@@ -34,10 +34,13 @@ class ReportService
     /** عدد التذاكر لكل تصنيف (باسم التصنيف، والتصنيفات بلا تذاكر بصفر). */
     public function ticketsByCategory(): array
     {
+        // Worker 5 fix: pluck('name','id') ثم map() كان يُبقي مفاتيح id الرقمية
+        // فظهرت صفوف بأرقام التصنيفات وعدد 0 في جدول التقارير — نبني المصفوفة
+        // بمفاتيح أسماء التصنيفات مباشرة.
         $counts = TicketCategory::query()
             ->orderBy('name')
-            ->pluck('name', 'id')
-            ->map(fn () => 0)
+            ->pluck('name')
+            ->mapWithKeys(fn ($name) => [$name => 0])
             ->toArray();
 
         $rows = Ticket::query()

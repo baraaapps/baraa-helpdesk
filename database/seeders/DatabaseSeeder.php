@@ -22,15 +22,15 @@ class DatabaseSeeder extends Seeder
             UserSeeder::class,
         ]);
 
-        // --- Worker 2: التذاكر والردود والماكرو (تُضاف هنا عند اكتمالها) ---
-        // $this->call(TicketSeeder::class);
-        // $this->call(MacroSeeder::class);
+        // --- Worker 2: التذاكر والردود والماكرو ---
+        $this->call(TicketSeeder::class);
+        $this->call(MacroSeeder::class);
 
-        // --- Worker 3: قاعدة المعرفة (تُضاف هنا عند اكتمالها) ---
-        // $this->call(KbSeeder::class);
+        // --- Worker 3: قاعدة المعرفة ---
+        $this->call(KbSeeder::class);
 
-        // --- Worker 4: الإشعارات وسياسات SLA (تُضاف هنا عند اكتمالها) ---
-        // $this->call(SlaPolicySeeder::class);
-        // $this->call(NotificationSeeder::class);
+        // --- Worker 4: الإشعارات وسياسات SLA ---
+        $this->call(SlaPolicySeeder::class);
+        $this->call(NotificationSeeder::class);
     }
 }

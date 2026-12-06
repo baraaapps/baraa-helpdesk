@@ -1,58 +1,90 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# براعة دعم — baraa-helpdesk
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+نظام دعم فني وتذاكر عربي (RTL) مع قاعدة معرفة واتفاقية مستوى خدمة (SLA) — مبني بلارافيل، بدون أي واجهات برمجة خارجية (No external APIs)، والتنبيهات داخل التطبيق فقط (قاعدة بيانات، لا بريد ولا رسائل نصية).
 
-## About Laravel
+**Baraa Helpdesk** — an Arabic-first (RTL) helpdesk & ticketing system with a knowledge base and SLA, built with Laravel. No external APIs; notifications are in-app (database) only — no real email or SMS.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## المزايا — Features
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+1. **التذاكر (Tickets)** — إنشاء وتتبع التذاكر بأرقام `TKT-YYYY-0001`، حالات (مفتوحة، قيد المعالجة، بانتظار العميل، معلّقة، محلولة، مغلقة)، أولويات (منخفضة/عادية/عالية/عاجلة)، مصادر (بوابة/بريد/هاتف/وكيل)، وإعادة فتح التذاكر المحلولة والمغلقة.
+2. **الردود والملاحظات الداخلية (Replies & Internal Notes)** — ردود عامة يراها العميل، وملاحظات داخلية لا تظهر له أبداً، مع مرفقات (حتى 5MB: صور، PDF، مستندات، ZIP).
+3. **الإسناد (Assignment)** — إسناد يدوي لوكيل من نفس القسم، وإسناد تلقائي لأقل وكيل مشغول في القسم، مع عرض عبء العمل لكل وكيل.
+4. **الردود الجاهزة (Macros)** — ردود معبّأة مسبقاً قابلة لإعادة الاستخدام مع عدّاد استخدام، تُدرج في الرد بنقرة واحدة.
+5. **قاعدة المعرفة (Knowledge Base)** — تصنيفات ومقالات عربية عامة (بدون تسجيل دخول)، بحث، تصويت «مفيد/غير مفيد» (صوت واحد لكل مستخدم أو IP)، واقتراح مقالات تلقائياً عند إنشاء تذكرة من الموضوع.
+6. **بوابة العميل (Customer Portal)** — العميل يرى تذاكره فقط (403 لتذاكر غيره)، ينشئ تذكرة، يرد عليها، ويقيّم رضاه (CSAT من 1 إلى 5) بعد الحل.
+7. **اتفاقية مستوى الخدمة (SLA)** — مواعيد نهائية لأول استجابة والحل حسب الأولوية، أمر `sla:check` (مجدول كل ساعة) يميّز التجاوزات، يرفع الأولوية مستوى واحداً، ويسجّل ملاحظة تصعيد داخلية ويرسل تنبيهاً (مرة واحدة لكل تجاوز جديد). التذاكر المحلولة/المغلقة لا تُعلَّم أبداً.
+8. **التنبيهات (Notifications)** — تنبيهات داخل التطبيق: عند الإسناد، وعند رد الوكيل، وعند تجاوز SLA؛ مع شارة عدد غير المقروء وتمييز كمقروء (فردي أو الكل).
+9. **التقارير (Reports)** — مؤشرات: إجمالي التذاكر، المفتوحة، المحلولة، متوسط أول استجابة وزمن الحل، نسبة الالتزام بـ SLA، متوسط CSAT ونسبة الاستجابة، توزيع حسب الحالة والأولوية والتصنيف، اتجاه آخر 14 يوماً، وتذاكر كل وكيل.
+10. **الإدارة (Admin)** — إدارة المستخدمين والأدوار (مدير/وكيل/عميل)، الأقسام، تصنيفات التذاكر، والإعدادات (اسم الشركة، بريد الدعم، حدود SLA، ساعات وأيام العمل، تفعيل CSAT).
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## المتطلبات — Requirements
 
-## Learning Laravel
+- PHP 8.3+
+- Composer
+- SQLite (افتراضي — لا حاجة لخادم قواعد بيانات) أو MySQL
+- لا حزم إضافية خارج هيكل لارافيل (No extra composer packages)
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## التثبيت — Installation
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+git clone https://github.com/baraaapps/baraa-helpdesk.git
+cd baraa-helpdesk
+composer install
+cp .env.example .env        # تأكد أن DB_CONNECTION=sqlite
+php artisan key:generate
+php artisan migrate:fresh --seed
+php -S 127.0.0.1:8005 -t public
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+ثم افتح: http://127.0.0.1:8005
 
-## Contributing
+> ملاحظة: لا تستخدم `php artisan serve` في هذه البيئة — الخادم المدمج أعلاه هو المعتمد.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## حسابات تجريبية — Demo Logins
 
-## Code of Conduct
+| الدور | البريد | كلمة المرور |
+|---|---|---|
+| مدير النظام (Admin) | admin@baraaapps.com | admin123 |
+| وكيل — قسم الدعم الفني (Agent) | agent@baraaapps.com | agent123 |
+| وكيل — قسم الفوترة (Agent) | agent2@baraaapps.com | agent123 |
+| عميل (Customer) | customer@baraaapps.com | customer123 |
+| عميل 2 (Customer) | customer2@baraaapps.com | customer123 |
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+البيانات التجريبية: 6 مستخدمين، 14 تذكرة، 37 رداً، 10 مقالات معرفية، 5 ردود جاهزة، 4 سياسات SLA، 5 تنبيهات.
 
-## Security Vulnerabilities
+## حدود SLA الافتراضية — Default SLA Thresholds
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+| الأولوية | أول استجابة | الحل |
+|---|---|---|
+| منخفضة (low) | 480 دقيقة (8 ساعات) | 4320 دقيقة (3 أيام) |
+| عادية (normal) | 240 دقيقة (4 ساعات) | 1440 دقيقة (24 ساعة) |
+| عالية (high) | 60 دقيقة | 480 دقيقة (8 ساعات) |
+| عاجلة (urgent) | 30 دقيقة | 240 دقيقة (4 ساعات) |
 
-## License
+ساعات العمل الافتراضية: 09:00–18:00، الأحد–الخميس. المواعيد النهائية تُحسب بدقائق تقويمية بسيطة (وليست واعية لساعات العمل — موثّق في الكود).
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## الاختبارات — Tests
+
+```bash
+php vendor/bin/phpunit
+```
+
+133 اختباراً / 466 تأكيداً، كلها ناجحة — تشمل تدفقاً شاملاً (إنشاء تذكرة من البوابة → رد الوكيل → الحل → تقييم CSAT)، وأمر `sla:check`، والفلاتر المدمجة، والإعدادات، والتنبيهات.
+
+## لقطات الشاشة — Screenshots
+
+| الصفحة | الملف |
+|---|---|
+| قائمة التذاكر (وكيل) | `screenshots/helpdesk/ticket-list.png` |
+| عرض تذكرة مع الردود (وكيل) | `screenshots/helpdesk/ticket-view.png` |
+| قاعدة المعرفة — سطح مكتب | `screenshots/helpdesk/kb-desktop.png` |
+| قاعدة المعرفة — جوال | `screenshots/helpdesk/kb-mobile.png` |
+| لوحة تحكم الوكيل | `screenshots/helpdesk/agent-dashboard.png` |
+| التقارير | `screenshots/helpdesk/reports.png` |
+| بوابة العميل | `screenshots/helpdesk/portal-desktop.png` |
+
+> اللقطات في `~/workspace/screenshots/helpdesk/` (خارج المستودع) — انسخها إلى `screenshots/helpdesk/` عند النشر إن أردت تضمينها في المستودع.
+
+## الرخصة — License
+
+MIT — © 2026 Baraa (شركة براعة). انظر ملف [LICENSE](LICENSE).

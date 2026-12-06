@@ -532,3 +532,19 @@ textarea.form-control { min-height: 120px; resize: vertical; }
     .kb-article { padding: 20px; }
     .kb-list-item { flex-direction: column; gap: 6px; }
 }
+
+/* ===== Worker 5: إصلاحات بصرية بعد مراجعة لقطات الشاشة ===== */
+/* زر .btn-outline مصمّم أصلاً للخلفيات الداكنة (نص أبيض)، لكن صفحات الوكيل
+   تستخدمه داخل منطقة المحتوى الفاتحة (.admin-main) فكان شبه مخفي
+   (مثال: «← كل التذاكر» و«إعادة تعيين» و«حفظ الملاحظة»).
+   هذا التجاوز يقتصر على منطقة المحتوى الفاتحة فقط دون المساس بالشريط الجانبي. */
+.admin-main .btn-outline {
+    background: #fff;
+    border-color: var(--border);
+    color: var(--navy);
+}
+.admin-main .btn-outline:hover {
+    background: #f1f5f9;
+    border-color: var(--teal);
+    color: var(--teal-dark);
+}
